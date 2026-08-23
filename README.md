@@ -184,3 +184,30 @@ Create it locally with user credentials, product lists and checkout details.
 - Cart workflows
 - Structured JSON output
 - Error handling for broken users
+
+## Week 6: Drag-and-Drop, Sliders & Complex UI Interactions
+
+### Sites Used
+- https://the-internet.herokuapp.com/
+- https://jqueryui.com/sortable/
+
+### What it does
+- Drag and drop Column A and B and takes before and after screenshots
+- Moves slider to values 0, 2.5 and 4 using mouse click calculations
+- Enters iframe and reverses sortable list with visual highlight animation
+- Sends 10 different key presses and logs each result
+- Creates local HTML5 canvas and draws a square using mouse events
+- Saves all screenshots with timestamps in organized folders
+
+### Output Files
+- output/week6/results.txt
+- output/week6/canvas.html
+- output/week6/screenshots
+
+### Skills Covered
+- Drag and drop using mouse events
+- Slider manipulation using mouse coordinates
+- iframe interaction and JavaScript execution
+- Canvas drawing with mouse events
+- Key press handling
+- Organized file output with timestamps
