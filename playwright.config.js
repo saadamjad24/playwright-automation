@@ -17,7 +17,7 @@ export default defineConfig({
   testMatch: '**/*.js',
   /* Maximum time one test can run for, in milliseconds.
      Increased because slowMo + waitForTimeout calls can push tests past the 30s default. */
-  timeout: 180 * 1000,  // 3 minutes
+  timeout: 90 * 1000, // 90 seconds
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
