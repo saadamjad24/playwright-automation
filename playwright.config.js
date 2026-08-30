@@ -15,9 +15,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './Automation',
   testMatch: '**/*.js',
-    /* Maximum time one test can run for, in milliseconds.
-      Week 8 schedules three bookings with two 30-second intervals. */
-    timeout: 600 * 1000,
+  /* Maximum time one test can run for, in milliseconds.
+     Increased because slowMo + waitForTimeout calls can push tests past the 30s default. */
+  timeout: 90 * 1000, // 90 seconds
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
