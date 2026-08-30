@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:week8": "playwright test Automation/week8.js --project=chromium --workers=1",
+    "test:all": "playwright test"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -13,6 +16,9 @@
     "@types/node": "^26.0.1"
   },
   "dependencies": {
-    "nodemailer": "^9.0.3"
+    "dotenv": "^17.4.2",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^9.0.5",
+    "pdf-lib": "^1.17.1"
   }
 }
