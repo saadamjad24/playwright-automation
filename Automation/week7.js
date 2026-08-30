@@ -1,3 +1,4 @@
+require('dotenv').config();
 const { test } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
@@ -39,13 +40,13 @@ test('Week 7: Email Automation nd PDF Generation', async () => {
     // Setup Email Transporter
     
     const transporter = nodemailer.createTransport({
-        host: 'sandbox.smtp.mailtrap.io',
-        port: 2525,
-        auth: {
-            user: 'df23f5e9b3ddb4',
-            pass: 'fcffde3cb22e48'
-        }
-    });
+    host: process.env.MAILTRAP_HOST,
+    port: process.env.MAILTRAP_PORT,
+    auth: {
+        user: process.env.MAILTRAP_USER,
+        pass: process.env.MAILTRAP_PASS
+    }
+});
 
    
     // Loop through each user
