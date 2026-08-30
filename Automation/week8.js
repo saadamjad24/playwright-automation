@@ -1,6 +1,7 @@
 const { chromium, test } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+require('dotenv').config();
 const nodemailer = require('nodemailer');
 
 // Load config
@@ -8,9 +9,9 @@ const config = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'data', 'week8-config.json'), 'utf-8')
 );
 
-// =============================================
+
 // Setup Output Directories
-// =============================================
+
 const outputDir = path.join(__dirname, '..', 'output', 'week8');
 const screenshotsDir = path.join(outputDir, 'screenshots');
 
@@ -21,14 +22,11 @@ if (!fs.existsSync(screenshotsDir)) {
 const timestamp = () => new Date().toISOString();
 let bookingResults = [];
 
-// =============================================
-// Helper: Delay
-// =============================================
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-// =============================================
+
 // Helper: Book One Route With Retry
-// =============================================
+
 async function bookRoute(route, attemptNumber = 1) {
     console.log(`\nBooking: ${route.departure} → ${route.destination} (Attempt ${attemptNumber})`);
 
@@ -42,9 +40,9 @@ async function bookRoute(route, attemptNumber = 1) {
 
     try {
 
-        // --------------------------
-        // Task 40: Select Cities
-        // --------------------------
+       
+        // Task: Select Cities
+       
         await page.goto('https://www.blazedemo.com/', {
             waitUntil: 'networkidle',
             timeout: 30000
@@ -75,9 +73,8 @@ async function bookRoute(route, attemptNumber = 1) {
             fullPage: true
         });
 
-        // --------------------------
-        // Task 40: Find Cheapest Flight — FIXED
-        // --------------------------
+        // Task: Find Cheapest Flight
+        
         console.log('Finding cheapest flight...');
 
         const rows = page.locator('table tbody tr');
@@ -121,9 +118,9 @@ async function bookRoute(route, attemptNumber = 1) {
             fullPage: true
         });
 
-        // --------------------------
-        // Task 40: Fill Passenger Details
-        // --------------------------
+       
+        // Task: Fill Passenger Details
+       
         console.log('Filling passenger details...');
 
         const p = config.passenger;
@@ -161,9 +158,9 @@ async function bookRoute(route, attemptNumber = 1) {
         await page.waitForLoadState('networkidle');
         await page.waitForTimeout(1000);
 
-        // --------------------------
-        // Task 40: Extract Confirmation
-        // --------------------------
+        
+        // Task: Extract Confirmation
+      
         console.log('Extracting confirmation details...');
 
         const confirmationHeader = await page.locator('h1').textContent();
@@ -213,18 +210,18 @@ async function bookRoute(route, attemptNumber = 1) {
         };
 
         bookingResults.push(result);
-        console.log(`✅ Booking successful: ${route.departure} → ${route.destination}`);
+        console.log(`Booking successful: ${route.departure} → ${route.destination}`);
 
         await browser.close();
         return result;
 
     } catch (error) {
-        console.log(`❌ Booking failed: ${error.message}`);
+        console.log(` Booking failed: ${error.message}`);
         await browser.close();
 
-        // --------------------------
-        // Task 41: Retry Logic
-        // --------------------------
+        
+        // Task : Retry Logic
+       
         if (attemptNumber < config.retry.maxAttempts) {
             console.log(`Retrying in ${config.retry.delayMs}ms... (Attempt ${attemptNumber + 1}/${config.retry.maxAttempts})`);
             await delay(config.retry.delayMs);
@@ -247,11 +244,11 @@ async function bookRoute(route, attemptNumber = 1) {
     }
 }
 
-// =============================================
-// Task 42: Scheduling with setTimeout
-// =============================================
+
+// Task: Scheduling with setTimeout
+
 async function runScheduled() {
-    console.log('Starting Week 8: Scheduled Flight Booking...');
+    console.log(' Week 8: Scheduled Flight Booking...');
     console.log(`Running ${config.routes.length} routes with ${config.scheduling.intervalSeconds}s intervals\n`);
 
     for (let i = 0; i < config.routes.length; i++) {
@@ -265,9 +262,9 @@ async function runScheduled() {
         await bookRoute(route);
     }
 
-    // =============================================
-    // Task 43: Generate HTML Report
-    // =============================================
+   
+    // Task : Generate HTML Report
+    
     console.log('\nGenerating HTML report...');
 
     const reportRows = bookingResults.map(result => {
@@ -439,19 +436,18 @@ async function runScheduled() {
     fs.writeFileSync(reportPath, htmlReport);
     console.log(`HTML report saved: ${reportPath}`);
 
-    // =============================================
-    // Task 44: Email HTML Report
-    // =============================================
+    
+    // Task: Email HTML Report
+   
     console.log('Sending email with HTML report...');
-
-    const transporter = nodemailer.createTransport({
-        host: 'sandbox.smtp.mailtrap.io',
-        port: 2525,
-        auth: {
-            user: 'df23f5e9b3ddb4',
-            pass: 'fcffde3cb22e48'
-        }
-    });
+const transporter = nodemailer.createTransport({
+    host: process.env.MAILTRAP_HOST,
+    port: process.env.MAILTRAP_PORT,
+    auth: {
+        user: process.env.MAILTRAP_USER,
+        pass: process.env.MAILTRAP_PASS
+    }
+});
 
     try {
         const info = await transporter.sendMail({
@@ -477,9 +473,9 @@ async function runScheduled() {
     console.log(`Results: ${passCount} passed, ${failCount} failed`);
 }
 
-// =============================================
+
 // Playwright Test Wrapper
-// =============================================
-test('Week 8: Flight Booking with Scheduling & Retry Logic', async () => {
+
+test('Week 8: Flight Booking with Scheduling ', async () => {
     await runScheduled();
 });
