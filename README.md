@@ -248,3 +248,39 @@ fails, the result is written to email_log.txt with a timestamp.
 Week 5 must be run first to generate summary.json and screenshots.
 Mailtrap credentials are required for email sending.
 Credentials are not pushed to GitHub for security reasons.
+
+## Week 8: Flight Booking with Scheduling & Retry Logic
+
+### Site Used
+- https://www.blazedemo.com/
+
+### What it does
+This automation performs a complete flight booking workflow for 3 different
+routes. It finds the cheapest available flight for each route, fills in
+passenger details and completes the booking. All results are compiled into
+a styled HTML report with embedded screenshots and emailed via Mailtrap.
+
+### How It Works
+The script reads route and passenger details from a config file. For each
+route it opens blazedemo.com, selects cities, compares all available flight
+prices and picks the cheapest one. It fills passenger and payment details,
+submits the booking and extracts the confirmation details. Each route runs
+30 seconds apart to simulate scheduled execution. If any step fails it
+retries automatically up to 3 times.
+
+### Environment Variables
+Create a .env file locally using .env.example as a template:
+MAILTRAP_HOST, MAILTRAP_PORT, MAILTRAP_USER, MAILTRAP_PASS
+
+### Output Files
+- output/week8/report.html
+- output/week8/screenshots/
+
+### Skills Covered
+- Error handling and retry mechanisms
+- Scheduling with setTimeout
+- Price comparison logic
+- Consolidated HTML reporting with base64 screenshots
+- End to end professional booking workflow
+- Email automation with nodemailer
+- Environment variables with dotenv
