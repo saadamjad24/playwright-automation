@@ -1,7 +1,8 @@
+require('dotenv').config();
 const { chromium, test } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-require('dotenv').config();
+
 const nodemailer = require('nodemailer');
 
 // Load config
